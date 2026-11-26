@@ -116,5 +116,45 @@ window.quoteCollection = [
     note: "A shortened English rendering of Journalen JJ:167 (1843); the original journal sentence is longer.",
     source: "https://homepage.math.uiowa.edu/~jorgen/kierkegaardquotesource.html",
     displayOnSite: true
+  },
+  {
+    author: "Alan Turing",
+    text: `We can only see a short distance ahead, but we can see plenty there that needs to be done.`,
+    status: "Verified paper quotation",
+    note: "Closing sentence of 'Computing Machinery and Intelligence,' Mind, Volume 59, Issue 236 (1950).",
+    source: "https://academic.oup.com/mind/article/LIX/236/433/986238",
+    displayOnSite: true
+  },
+  {
+    author: "Richard Hamming",
+    text: `The purpose of computing is insight, not numbers.`,
+    status: "Verified",
+    note: "Hamming used this as a motto in his work on numerical methods; the wording is reproduced in a NASA-hosted paper by Hamming.",
+    source: "https://ntrs.nasa.gov/api/citations/19980007720/downloads/19980007720.pdf?attachment=true",
+    displayOnSite: true
+  },
+  {
+    author: "Henri Poincaré",
+    text: `It is by logic that we prove, but by intuition that we discover.`,
+    status: "Verified translation",
+    note: "From Science and Method (1908), Book II, Chapter 2. English wording varies slightly between translations.",
+    source: "https://www.gutenberg.org/files/39713/39713-h/39713-h.htm",
+    displayOnSite: true
+  },
+  {
+    author: "Friedrich Nietzsche",
+    text: `Without music, life would be an error.`,
+    status: "Verified translation",
+    note: "From 'Maxims and Arrows,' §33 of Twilight of the Idols (1889). The German reads 'Ohne Musik wäre das Leben ein Irrthum'; translations vary, and the surrounding aphorism mentions the sound of a bagpipe.",
+    source: "https://theanarchistlibrary.org/library/friedrich-nietzsche-twilight-of-the-idols.pdf",
+    displayOnSite: true
+  },
+  {
+    author: "Oscar Wilde",
+    text: `The truth is rarely pure and never simple.`,
+    status: "Verified play quotation",
+    note: "Spoken by Algernon in Act I of The Importance of Being Earnest.",
+    source: "https://www.gutenberg.org/files/844/844-h/844-h.htm",
+    displayOnSite: true
   }
 ];
