@@ -1,0 +1,251 @@
+<!DOCTYPE HTML>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <title>Berk T&#305;naz's Website</title>
+  
+  <meta name="author" content="Berk T&#305;naz">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <link rel="icon" type="image/png" href="images/usc_logo_small.png">
+</head>
+
+<body>
+  <table style="width:100%;max-width:1000px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+    <tr style="padding:0px">
+      <td style="padding:0px">
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr style="padding:0px">
+            <td style="padding:2.5%;width:63%;vertical-align:middle">
+              <p style="text-align:center">
+                <name>Berk T&#305;naz</name>
+              </p>
+              <p>
+                Hi there! I am an Applied Scientist at Amazon.
+              </p>
+              <p>
+                I obtained my PhD in Electrical and Computer Engineering at <a href="https://minghsiehece.usc.edu/">University of Southern California (USC)</a>. I was fortunate to be advised by <a href="https://viterbi-web.usc.edu/~soltanol/">Prof. Mahdi Soltanolkotabi</a> at the USC Center on AI Foundations for Science (AIF4S).
+              </p>
+              <p>
+                Previously, I was an undergraduate student in the Department of Electrical and Electronics Engineering at Bilkent University, where I worked in <a href="http://www.icon.bilkent.edu.tr/">Imaging and Computational Neuroscience Laboratory (ICON Lab)</a> 
+                in National Magnetic Resonance Research Center under the supervision of <a href="http://kilyos.ee.bilkent.edu.tr/~cukur/">Prof. Tolga Çukur</a> with a focus on deep learning for accelerated MRI synthesis and reconstruction. 
+              </p>
+              <p style="text-align:center">
+                <a href="mailto:tinaz@usc.edu">Email</a> &nbsp/&nbsp
+                <a href="data/Tinaz_CV_2026.pdf">CV</a> &nbsp/&nbsp
+                <a href="https://scholar.google.com/citations?user=gzIzOtAAAAAJ&hl=en">Google Scholar</a> &nbsp/&nbsp
+                <a href="https://twitter.com/berk_tinaz">Twitter</a> &nbsp/&nbsp
+                <a href="https://github.com/berktinaz">Github</a> &nbsp/&nbsp
+                <a href="https://www.linkedin.com/in/berk-tinaz/">Linkedin</a>
+              </p>
+            </td>
+            <td style="padding:2.5%;width:40%;max-width:40%">
+              <a href="images/pp.png"><img style="width:100%;max-width:100%" alt="profile photo" src="images/pp.png" class="hoverZoomLink"></a>
+            </td>
+          </tr>
+        </tbody></table>
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr>
+          <td style="padding:20px;width:100%;vertical-align:middle">
+            <heading>News</heading>
+            <ul>
+                <li>(May 2026) "When Both Layers Learn" is accepted to COLT 2026!</li>
+                <li>(Apr 2026) Started my full-time job at Amazon as an Applied Scientist!</li>
+                <li>(Apr 2026) Awarded "Best Research Assistant" and named a finalist for the "William F. Ballhaus, Jr. Prize for Excellence in Graduate Engineering Research (Best Dissertation)" at Viterbi School of Engineering!</li>
+                <li>(Mar 2026) Defended my PhD thesis!</li>
+                <li>(Sep 2025) "Emergence and Evolution of Interpretable Concepts in Diffusion Models" got accepted as a Spotlight paper to NeurIPS 2025!</li>
+                <li>(Jun 2025) I gave a talk at the 2nd Workshop on Visual Concepts at CVPR 2025 on our new work "Emergence and Evolution of Interpretable Concepts in Diffusion Models Through the Lens of Sparse Autoencoders". Our paper got selected for the "Best paper honorable mention" award!</li>
+                <li>(May 2025) Proud to be recognized as a "top reviewer" for ICML 2025 (and for NeurIPS 2024 last year).</li>
+                <li>(May 2025) Returning to Amazon in their Seattle office as an Applied Science intern for the summer of 2025!</li>
+                <li>(Apr 2025) Passed my qualification exam! I am a PhD candidate now!</li>
+                <li>(Sep 2024) Visiting Simons Institute for the semester as part of the "Modern Paradigms in Generalization" and "Special Year on Large Language Models and Transformers" long programs!</li>
+                <li>(Aug 2024) Wrapped up my internship at Amazon.</li>
+                <li>(May 2024) DiracDiffusion (Poster) and Adapt-and-Diffuse (Spotlight) got accepted to ICML 2024!</li>
+                <li>(Jan 2024) Will be joining Amazon in the San Diego office as an Applied Science Intern for the summer of 2024!</li>
+                <li>(Dec 2022) Obtained my M.Sc. degree in EE!</li>
+                <li>(Apr 2022) Will be attending <a href=https://mlschool.princeton.edu>Princeton ML Theory Summer School</a> organized by <a href="https://hanin.princeton.edu/">Boris Hanin</a> this June. Excited to visit beautiful campus of Princeton University and IAS!</li>
+                <li>(Dec 2021) Passed SIPI screening exam (ranked 1st in the department)!</li>
+                <li>(May 2021) Will be attending <a href="https://dlrl.ca/">CIFAR's Deep Learning + Reinforcement Learning (DLRL)</a> and <a href="http://mlss.cc/">MLSS</a> summer schools.</li>
+                <li>(Apr 2020) Website is live! Received offers from UCLA, USC, and UBC. Very excited to join USC for my PhD studies next fall.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody></table>
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+            <td style="padding:20px;width:100%;vertical-align:middle">
+              <heading>Research</heading>
+              <p> I am currently passionate about post-training strategies to improve visual reasoning in Multimodal Large Language Models (MLLMs), with a focus on enhancing how models process and reason over complex visual data. A central goal of my work is to address limitations such as the lack of mental visualization, which we revealed in our recent benchmark <i>Hyperphantasia</i> (NeurIPS 2025). </p> 
+              <p> Previously, my research spanned mechanistic interpretability, inverse problems, large language models, and learning theory, approaching machine learning problems from both practical and theoretical perspectives. Using sparse autoencoders (SAEs), I studied how human-interpretable concepts emerge and evolve across reverse diffusion steps in diffusion models (NeurIPS Spotlight 2025). I developed diffusion-based methods for inverse problems—including denoising and deblurring—in our works <i>Adapt-and-Diffuse</i> (ICML Spotlight 2024) and <i>DiracDiffusion</i> (ICML 2024). I also worked on a transformer–convolution hybrid architecture achieving state-of-the-art performance on the fastMRI dataset: <i>HUMUS-Net</i> (NeurIPS 2022). On the theory side, I analyzed the gradient descent dynamics of learning linear target functions with shallow ReLU networks (in submission). </p> 
+              <p> I also have extensive experience working with large language models (LLMs), including fine-tuning, continual pretraining, post-training, prompting, and evaluation. During my 2024 internship at Amazon, I worked on knowledge injection into LLMs through continual pretraining with DoRA adapters and retrieval-augmented generation. In my 2025 Amazon internship, I developed a novel approach for extracting use-case–adaptive embeddings from LLM hidden states for downstream applications. I have additionally explored improving mathematical reasoning in LLMs via self-feedback and self-revision loops, without relying on external verifiers. </p>
+              <p> Selected papers are shown below. </p>
+            </td>
+          </tr>
+        </tbody></table>
+        <!-- DiffusionSAE START -->
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody> 
+          <tr bgcolor="#ffffd0">
+            <td style="padding:20px;width:25%;vertical-align:middle;text-align: center" align="center">
+              <div style="margin: 0 auto; width: 200px">
+               <img src='images/diffusionsae.png' style="margin: 0 auto; width: 200px">
+              </div>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+                <span class="papertitle">Emergence and Evolution of Interpretable Concepts in Diffusion Models
+                </span>
+              <br>
+              <strong>Berk Tinaz*</strong>,
+              <a href="https://z-fabian.github.io/">Zalan Fabian*</a>,
+              <a href="https://viterbi-web.usc.edu/~soltanol/">Mahdi Soltanolkotabi</a>
+              (* denote equal contribution)
+              <br>
+              <em>NeurIPS <span style="color:red;">(Spotlight)</span></em>, 2025
+              <br>
+              <em>CVPR VisCon <span style="color:red;">(Spotlight + Best paper honorable mention)</span></span> and GMCV Workshops</em>, 2025
+              <br>
+              <a href="https://github.com/berktinaz/stable-concepts">GitHub</a>
+              /
+              <a href="https://arxiv.org/abs/2504.15473">Paper Link</a>
+              <p></p>
+              <p>
+              Using sparse autoencoders (SAEs), we investigate how human-interpretable concepts evolve in diffusion models through the generative process. Furthermore, we demonstrate that these concepts can be manipulated to steer image generation.
+              </p>
+            </td>
+          </tr></table>
+          <!-- DiffusionSAE END  -->
+        <!-- Hyperphantasia START -->
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody> 
+          <tr bgcolor="#ffffd0">
+            <td style="padding:20px;width:25%;vertical-align:middle;text-align: center" align="center">
+              <div style="margin: 0 auto; width: 200px">
+               <img src='images/hyperphantasia.png' style="margin: 0 auto; width: 200px">
+              </div>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+                <span class="papertitle">Hyperphantasia: A Benchmark for Evaluating the Mental Visualization Capabilities of Multimodal LLMs
+                </span>
+              <br>
+              <a href="">Mohammad Shahab Sepehri</a>,
+              <strong>Berk Tinaz</strong>,
+              <a href="https://z-fabian.github.io/">Zalan Fabian</a>,
+              <a href="https://viterbi-web.usc.edu/~soltanol/">Mahdi Soltanolkotabi</a>
+              <br>
+              <em>NeurIPS</em>, 2025
+              <br>
+              <a href="https://github.com/MShahabSepehri/Hyperphantasia">GitHub</a>
+              /
+              <a href="https://arxiv.org/abs/2507.11932">Paper Link</a>
+              <p></p>
+              <p>
+              We introduce Hyperphantasia, a benchmark to evaluate the mental visualization capabilities of multimodal large language models (MLLMs). We demonstrate a substantial gap between the performance of humans and state-of-the-art MLLMs.
+              </p>
+            </td>
+          </tr></table>
+        <!-- Hyperphantasia END  -->
+        <!-- AdaptDiffuse START -->
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody> 
+          <tr bgcolor="#ffffd0">
+            <td style="padding:20px;width:25%;vertical-align:middle;text-align: center" align="center">
+              <div style="margin: 0 auto; width: 200px">
+               <img src='images/adaptanddiffuse.png' style="margin: 0 auto; width: 200px">
+              </div>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+                <span class="papertitle">Adapt and Diffuse: Sample-adaptive Reconstruction
+                  via Latent Diffusion Models
+                </span>
+              <br>
+              <a href="https://z-fabian.github.io/">Zalan Fabian*</a>,
+              <strong>Berk Tinaz*</strong>,
+              <a href="https://viterbi-web.usc.edu/~soltanol/">Mahdi Soltanolkotabi</a>
+              (* denote equal contribution)
+              <br>
+              <em>ICML <span style="color:red;">(Spotlight)</span></em>, 2024
+              <br>
+              <em>NeurIPS Deep Inverse Workshop</em>, 2023
+              <br>
+              <a href="https://github.com/AIF4S/flash-diffusion">GitHub</a>
+              /
+              <a href="https://arxiv.org/abs/2309.06642">Paper Link</a>
+              <p></p>
+              <p>
+              Latent diffusion based reconstruction of degraded images by estimating the severity of degradation and initiating the reverse diffusion sampling accordingly to achieve sample-adaptive inference times.
+              </p>
+            </td>
+          </tr></table>
+          <!-- AdaptDiffuse END  -->
+         <!-- DIRACDIFFUSION START -->
+         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody> 
+          <tr bgcolor="#ffffd0">
+            <td style="padding:20px;width:25%;vertical-align:middle;text-align: center" align="center">
+              <div style="margin: 0 auto; width: 200px">
+               <img src='images/diracdiffusion.png' style="margin: 0 auto; width: 200px">
+              </div>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+                <span class="papertitle">DiracDiffusion: Denoising and Incremental
+                  Reconstruction with Assured Data-Consistency
+                </span>
+              <br>
+              <a href="https://z-fabian.github.io/">Zalan Fabian</a>,
+              <strong>Berk Tinaz</strong>,
+              <a href="https://viterbi-web.usc.edu/~soltanol/">Mahdi Soltanolkotabi</a>,
+              <br>
+              <em>ICML</em>, 2024
+              <br>
+              <a href="https://github.com/AIF4S/dirac-diffusion">GitHub</a>
+              /
+              <a href="https://arxiv.org/abs/2303.14353">Paper Link</a>
+              <p></p>
+              <p>
+              Novel framework for solving inverse problems that maintains consistency with
+              the original measurement throughout the reverse process and allows for great flexibility in trading
+              off perceptual quality for improved distortion metrics and sampling speedup via early-stopping.
+              </p>
+            </td>
+          </tr></table>
+          <!-- DIRACDIFFUSION END  -->
+        <!-- HUMUS START -->
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody> 
+          <tr bgcolor="#ffffd0">
+            <td style="padding:20px;width:25%;vertical-align:middle;text-align: center" align="center">
+              <div style="margin: 0 auto; width: 200px">
+               <img src='images/humus.png' style="margin: 0 auto; width: 200px">
+              </div>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+                <span class="papertitle">HUMUS-Net: Hybrid Unrolled Multi-scale Network
+                  Architecture for Accelerated MRI Reconstruction</span>
+              <br>
+              <a href="https://z-fabian.github.io/">Zalan Fabian</a>,
+              <strong>Berk Tinaz</strong>,
+              <a href="https://viterbi-web.usc.edu/~soltanol/">Mahdi Soltanolkotabi</a>,
+              <br>
+              <em>NeurIPS</em>, 2022
+              <br>
+              <a href="https://github.com/AIF4S/HUMUS-Net">GitHub</a>
+              /
+              <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/a1bb3f96e255ae1e04325ae166bcef0f-Abstract-Conference.html">Paper Link</a>
+              <p></p>
+              <p>
+              A hybrid architecture that combines the implicit bias and efficiency of conbolutions with the power of Transformer blocks in an unrolled and multi-scale network to establish SOTA on fastMRI dataset.
+              </p>
+            </td>
+          </tr></table>
+        <!-- HUMUS END  -->
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr>
+            <td style="padding:0px">
+              <br>
+              <p style="text-align:center;font-size:small;">
+                Website template is proudly <i>taken</i> from <a href="https://jonbarron.info/" style="font-size:small">Jon Barron</a> <a href="https://github.com/jonbarron/jonbarron_website" style="font-size:small" >(source code)</a>.
+              </p>
+            </td>
+          </tr>
+        </tbody></table>  
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>
