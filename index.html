@@ -10,6 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="data/blank-favicon.svg">
 </head>
 <body>
+  <div class="beat-effects" id="beat-effects" aria-hidden="true"></div>
   <header class="site-header">
     <a class="wordmark" href="#top">Berk Tınaz</a>
     <nav aria-label="Main navigation">
@@ -22,7 +23,45 @@
     <aside class="quote-card" aria-label="A randomly selected quote">
       <blockquote id="random-quote"></blockquote>
       <div class="quote-credit"><cite id="random-quote-author"></cite></div>
+      <button class="quote-submit-open" id="quote-submit-open" type="button" aria-label="Suggest a favorite quote" title="Suggest a quote">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v11H10l-5 3v-14Z"/><path d="M9 9h.01M12 9h.01M15 9h.01"/></svg>
+      </button>
     </aside>
+    <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-dialog-title">
+      <button class="quote-dialog-close" id="quote-dialog-close" type="button" aria-label="Close quote form">×</button>
+      <form id="quote-submit-form" method="post">
+        <h2 id="quote-dialog-title">A quote you love</h2>
+        <label class="visually-hidden" for="quote-submission">Quote and optional link</label>
+        <textarea id="quote-submission" name="message" rows="5" maxlength="2000" placeholder="Type or paste a quote. Include a link too, if you like." required></textarea>
+        <p class="quote-form-note">No name or email needed.</p>
+        <p class="quote-form-status" id="quote-form-status" role="status" aria-live="polite"></p>
+        <div class="quote-form-actions"><button class="quote-cancel" id="quote-cancel" type="button">Cancel</button><button class="quote-send" type="submit">Send quote</button></div>
+      </form>
+    </dialog>
+    <dialog class="beat-dialog" id="beat-dialog" aria-labelledby="beat-title">
+      <button class="beat-close" id="beat-close" type="button" aria-label="Close beat controls">×</button>
+      <p class="beat-kicker">A LITTLE RHYTHM</p>
+      <h2 id="beat-title">You found the beat.</h2>
+      <p>Click a highlighted key or press it on your keyboard.</p>
+      <div class="keyboard-layout" role="group" aria-label="Drum controls on a keyboard">
+        <div class="key-row key-row-top">
+          <kbd class="keycap">Q</kbd><kbd class="keycap">W</kbd><kbd class="keycap">E</kbd><kbd class="keycap">R</kbd><kbd class="keycap">T</kbd><kbd class="keycap">Y</kbd><kbd class="keycap">U</kbd><kbd class="keycap">I</kbd><kbd class="keycap">O</kbd><kbd class="keycap">P</kbd>
+        </div>
+        <div class="key-row key-row-home">
+          <button class="keycap key-kick" type="button" data-drum="kick" aria-label="Kick, A key" title="Kick"><kbd>A</kbd><span>kick</span></button>
+          <button class="keycap key-snare" type="button" data-drum="snare" aria-label="Snare, S key" title="Snare"><kbd>S</kbd><span>snare</span></button>
+          <button class="keycap key-hat" type="button" data-drum="hat" aria-label="Hi-hat, D key" title="Hi-hat"><kbd>D</kbd><span>hi-hat</span></button>
+          <button class="keycap key-crash" type="button" data-drum="crash" aria-label="Crash, F key" title="Crash"><kbd>F</kbd><span>crash</span></button>
+          <kbd class="keycap">G</kbd><kbd class="keycap">H</kbd>
+          <button class="keycap key-high-tom" type="button" data-drum="high-tom" aria-label="High tom, J key" title="High tom"><kbd>J</kbd><span>high<br>tom</span></button>
+          <button class="keycap key-mid-tom" type="button" data-drum="mid-tom" aria-label="Mid tom, K key" title="Mid tom"><kbd>K</kbd><span>mid<br>tom</span></button>
+          <button class="keycap key-floor-tom" type="button" data-drum="floor-tom" aria-label="Floor tom, L key" title="Floor tom"><kbd>L</kbd><span>floor<br>tom</span></button>
+        </div>
+        <div class="key-row key-row-bottom">
+          <kbd class="keycap">Z</kbd><kbd class="keycap">X</kbd><kbd class="keycap">C</kbd><kbd class="keycap">V</kbd><kbd class="keycap">B</kbd><kbd class="keycap">N</kbd><kbd class="keycap">M</kbd>
+        </div>
+      </div>
+    </dialog>
     <section class="intro" aria-label="Introduction">
       <div class="intro-copy">
         <p class="lead">Hi there! I’m Berk, an Applied Scientist at <span class="amazon-mention">Amazon<svg class="amazon-smile" viewBox="0 0 48 14" aria-hidden="true" focusable="false"><path d="M3 3.5c11 7.5 27 8 39 1.3"/><path d="m36 4.2 7-.3-2.5 6"/></svg></span>, where I work on agentic AI.</p>
@@ -89,6 +128,182 @@
       document.getElementById("random-quote").textContent = `“${selectedQuote.text}”`;
       document.getElementById("random-quote-author").textContent = `— ${selectedQuote.author}`;
     }
+
+    const quoteDialog = document.getElementById("quote-dialog");
+    const quoteForm = document.getElementById("quote-submit-form");
+    const quoteFormStatus = document.getElementById("quote-form-status");
+    const quoteFormEndpoint = "https://formspree.io/f/xljbzvek";
+    document.getElementById("quote-submit-open").addEventListener("click", () => {
+      quoteFormStatus.textContent = "";
+      quoteDialog.showModal();
+    });
+    document.getElementById("quote-dialog-close").addEventListener("click", () => quoteDialog.close());
+    document.getElementById("quote-cancel").addEventListener("click", () => quoteDialog.close());
+    quoteForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!quoteFormEndpoint) {
+        quoteFormStatus.textContent = "The suggestion box is being set up; nothing was sent.";
+        return;
+      }
+      const sendButton = quoteForm.querySelector('[type="submit"]');
+      sendButton.disabled = true;
+      quoteFormStatus.textContent = "Sending…";
+      try {
+        const response = await fetch(quoteFormEndpoint, {
+          method: "POST",
+          body: new FormData(quoteForm),
+          headers: { Accept: "application/json" }
+        });
+        if (!response.ok) throw new Error("Quote submission failed");
+        quoteForm.reset();
+        quoteFormStatus.textContent = "Thank you! You might see your quote on the page someday…";
+      } catch (_) {
+        quoteFormStatus.textContent = "Couldn’t send that just now. Please try again.";
+      } finally {
+        sendButton.disabled = false;
+      }
+    });
+
+    const beatDialog = document.getElementById("beat-dialog");
+    let hasRevealedBeat = false;
+    let crashHitCount = 0;
+    let audioContext;
+    const flashBeat = (drum) => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const impact = document.createElement("span");
+      impact.className = `beat-impact beat-impact--${drum}`;
+      document.getElementById("beat-effects").append(impact);
+      window.setTimeout(() => impact.remove(), 1100);
+    };
+    const crumbleInterface = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const targets = [...document.querySelectorAll(".site-header, .quote-card, .intro, .section-heading, .paper, .news-list")]
+        .filter((element) => {
+          const rect = element.getBoundingClientRect();
+          return !element.closest(".crash-fragments") && rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+        });
+      const layer = document.createElement("div");
+      layer.className = "crash-fragments";
+      layer.setAttribute("aria-hidden", "true");
+      layer.inert = true;
+      document.body.append(layer);
+      document.body.classList.add("crumbling");
+      const random = (min, max) => min + Math.random() * (max - min);
+      for (const target of targets) {
+        const rect = target.getBoundingClientRect();
+        for (let row = 0; row < 2; row++) {
+          for (let column = 0; column < 3; column++) {
+            const fragment = target.cloneNode(true);
+            fragment.classList.add("crash-fragment");
+            fragment.setAttribute("aria-hidden", "true");
+            fragment.inert = true;
+            fragment.removeAttribute("id");
+            fragment.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+            fragment.style.left = `${rect.left}px`;
+            fragment.style.top = `${rect.top}px`;
+            fragment.style.width = `${rect.width}px`;
+            fragment.style.height = `${rect.height}px`;
+            fragment.style.boxSizing = "border-box";
+
+            const cellWidth = 100 / 3;
+            const cellHeight = 50;
+            const x0 = column * cellWidth;
+            const x1 = (column + 1) * cellWidth;
+            const y0 = row * cellHeight;
+            const y1 = (row + 1) * cellHeight;
+            const cut = 5 + Math.random() * 8;
+            fragment.style.clipPath = `polygon(${x0}% ${y0 + cut}%, ${x0 + cellWidth * .65}% ${y0}%, ${x1}% ${y0 + cut / 2}%, ${x1 - cut / 2}% ${y1}%, ${x0 + cellWidth * .35}% ${y1 - cut}%, ${x0}% ${y1 - cut / 2}%)`;
+            const angle = random(0, Math.PI * 2);
+            const travel = random(42, 145);
+            fragment.style.setProperty("--fragment-x", `${Math.cos(angle) * travel}px`);
+            fragment.style.setProperty("--fragment-y", `${Math.sin(angle) * travel + 35}px`);
+            fragment.style.setProperty("--fragment-rotation", `${random(-150, 150)}deg`);
+            fragment.style.setProperty("--fragment-delay", `${random(0, 100)}ms`);
+            layer.append(fragment);
+          }
+        }
+      }
+      window.setTimeout(() => {
+        layer.remove();
+        if (!document.querySelector(".crash-fragments")) document.body.classList.remove("crumbling");
+      }, 1100);
+    };
+
+    const playDrum = (drum) => {
+      flashBeat(drum);
+      if (drum === "crash") {
+        crashHitCount = (crashHitCount + 1) % 3;
+        if (crashHitCount === 0) crumbleInterface();
+      }
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      audioContext ||= new AudioContext();
+      if (audioContext.state === "suspended") audioContext.resume();
+      const now = audioContext.currentTime;
+      const gain = audioContext.createGain();
+      gain.connect(audioContext.destination);
+
+      if (drum === "kick") {
+        const oscillator = audioContext.createOscillator();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(145, now);
+        oscillator.frequency.exponentialRampToValueAtTime(42, now + .16);
+        gain.gain.setValueAtTime(.65, now);
+        gain.gain.exponentialRampToValueAtTime(.001, now + .18);
+        oscillator.connect(gain);
+        oscillator.start(now);
+        oscillator.stop(now + .19);
+      } else if (drum === "high-tom" || drum === "mid-tom" || drum === "floor-tom") {
+        const tom = {
+          "high-tom": { start: 260, end: 145, duration: .18, volume: .3 },
+          "mid-tom": { start: 190, end: 100, duration: .23, volume: .34 },
+          "floor-tom": { start: 132, end: 65, duration: .32, volume: .38 }
+        }[drum];
+        const oscillator = audioContext.createOscillator();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(tom.start, now);
+        oscillator.frequency.exponentialRampToValueAtTime(tom.end, now + tom.duration);
+        gain.gain.setValueAtTime(tom.volume, now);
+        gain.gain.exponentialRampToValueAtTime(.001, now + tom.duration + .04);
+        oscillator.connect(gain);
+        oscillator.start(now);
+        oscillator.stop(now + tom.duration + .05);
+      } else {
+        const length = drum === "crash" ? .9 : drum === "snare" ? .16 : .055;
+        const buffer = audioContext.createBuffer(1, Math.floor(audioContext.sampleRate * length), audioContext.sampleRate);
+        const channel = buffer.getChannelData(0);
+        for (let i = 0; i < channel.length; i++) channel[i] = Math.random() * 2 - 1;
+        const noise = audioContext.createBufferSource();
+        const filter = audioContext.createBiquadFilter();
+        filter.type = "highpass";
+        filter.frequency.value = drum === "crash" ? 3200 : drum === "snare" ? 1100 : 6500;
+        gain.gain.setValueAtTime(drum === "crash" ? .22 : drum === "snare" ? .28 : .12, now);
+        gain.gain.exponentialRampToValueAtTime(.001, now + length);
+        noise.buffer = buffer;
+        noise.connect(filter);
+        filter.connect(gain);
+        noise.start(now);
+      }
+    };
+
+    document.querySelectorAll("[data-drum]").forEach((pad) => {
+      pad.addEventListener("click", () => playDrum(pad.dataset.drum));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.repeat || event.target.matches("input, textarea, select, [contenteditable='true']")) return;
+      const drumKeys = { a: "kick", s: "snare", d: "hat", f: "crash", j: "high-tom", k: "mid-tom", l: "floor-tom" };
+      const drum = drumKeys[event.key.toLowerCase()];
+      if (!drum) return;
+      playDrum(drum);
+      if (!hasRevealedBeat) {
+        hasRevealedBeat = true;
+        beatDialog.showModal();
+      }
+    });
+    document.getElementById("beat-close").addEventListener("click", () => beatDialog.close());
+    beatDialog.addEventListener("click", (event) => {
+      if (event.target === beatDialog) beatDialog.close();
+    });
 
     const themeToggle = document.getElementById("theme-toggle");
     const setTheme = (theme) => {
