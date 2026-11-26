@@ -11,6 +11,7 @@
 </head>
 <body>
   <div class="beat-effects" id="beat-effects" aria-hidden="true"></div>
+  <div class="sky-orbs" aria-hidden="true"><span class="sun"><i class="sun-eyes"></i><i class="sun-smile"></i></span><span class="moon"><i class="moon-eyes"></i><i class="moon-smile"></i></span></div>
   <header class="site-header">
     <a class="wordmark" href="#top">Berk Tınaz</a>
     <nav aria-label="Main navigation">
@@ -119,7 +120,20 @@
     </details>
     </div></section>
   </main>
-  <footer><span>Berk Tınaz</span><a href="#top">Back to top ↑</a></footer>
+  <section class="meadow" aria-label="A grassy patch at the bottom of the page">
+    <div class="meadow-night" aria-hidden="true"></div>
+    <div class="meadow-hill meadow-hill-back" aria-hidden="true"></div>
+    <div class="meadow-hill meadow-hill-front" aria-hidden="true"></div>
+    <div class="meadow-grass" aria-hidden="true"></div>
+    <button class="hidden-egg" id="hidden-egg" type="button" aria-label="A little egg in the grass" title="A little egg in the grass"><span aria-hidden="true"></span></button>
+    <footer><span>Berk Tınaz</span><a href="#top">Back to top ↑</a></footer>
+  </section>
+  <dialog class="easter-dialog" id="easter-dialog" aria-labelledby="easter-title">
+    <div class="easter-confetti" id="easter-confetti" aria-hidden="true"></div>
+    <button class="easter-close" id="easter-close" type="button" aria-label="Close easter egg message">×</button>
+    <p class="easter-kicker">NICE FIND</p>
+    <h2 id="easter-title">You found the easter egg!</h2>
+  </dialog>
   <script src="data/quotes.js"></script>
   <script>
     const displayableQuotes = window.quoteCollection.filter((quote) => quote.displayOnSite);
@@ -168,6 +182,56 @@
     let hasRevealedBeat = false;
     let crashHitCount = 0;
     let audioContext;
+    const easterDialog = document.getElementById("easter-dialog");
+    const easterConfetti = document.getElementById("easter-confetti");
+    const playEasterEggChime = () => {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      audioContext ||= new AudioContext();
+      if (audioContext.state === "suspended") audioContext.resume();
+      const now = audioContext.currentTime;
+      [659.25, 783.99, 987.77, 1318.51].forEach((frequency, index) => {
+        const start = now + index * .075;
+        const oscillator = audioContext.createOscillator();
+        const envelope = audioContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, start);
+        envelope.gain.setValueAtTime(.0001, start);
+        envelope.gain.exponentialRampToValueAtTime(.11, start + .018);
+        envelope.gain.exponentialRampToValueAtTime(.0001, start + .42);
+        oscillator.connect(envelope);
+        envelope.connect(audioContext.destination);
+        oscillator.start(start);
+        oscillator.stop(start + .43);
+      });
+    };
+    const launchConfetti = () => {
+      easterConfetti.replaceChildren();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const colors = ["#f1bd53", "#ed7d64", "#68bca4", "#8a78cc", "#6d9fda", "#f4e7b8"];
+      for (let index = 0; index < 72; index++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty("--confetti-duration", `${1.8 + Math.random() * 1.5}s`);
+        piece.style.setProperty("--confetti-delay", `${Math.random() * .55}s`);
+        piece.style.setProperty("--confetti-drift", `${Math.random() * 180 - 90}px`);
+        piece.style.setProperty("--confetti-rotation", `${Math.random() * 900 - 450}deg`);
+        easterConfetti.append(piece);
+      }
+      window.setTimeout(() => easterConfetti.replaceChildren(), 4200);
+    };
+    document.getElementById("hidden-egg").addEventListener("click", () => {
+      easterDialog.showModal();
+      launchConfetti();
+      playEasterEggChime();
+    });
+    document.getElementById("easter-close").addEventListener("click", () => easterDialog.close());
+    easterDialog.addEventListener("click", (event) => {
+      if (event.target === easterDialog) easterDialog.close();
+    });
+
     const flashBeat = (drum) => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const impact = document.createElement("span");
